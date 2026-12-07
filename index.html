@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard da Loja</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--g:#0A4438;--l:#AFE607;--c:#6F7072;--bg:#f3f5f4;--r:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#222}
+header{background:var(--g);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header h1{margin:0;font-size:18px}header small{color:var(--l)}
+button{background:var(--l);color:var(--g);border:0;padding:9px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
+.f{display:flex;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#fff;border-bottom:3px solid var(--l);position:sticky;top:0;z-index:5}
+.f label{font-size:11px;color:var(--c);display:flex;flex-direction:column;gap:3px}
+.f select,.f input{padding:6px;border:1px solid #ccc;border-radius:5px;min-width:130px}
+main{padding:16px 20px;max-width:1300px;margin:auto}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kc{background:#fff;border-radius:8px;padding:12px;border-top:4px solid var(--g)}
+.kc span{font-size:11px;color:var(--c);text-transform:uppercase}.kc b{display:block;font-size:20px;margin-top:4px}.kc small{color:var(--c);font-size:11px}
+.kc.ok{border-top-color:var(--l)}.kc.bad{border-top-color:var(--r)}.kc.bad b{color:var(--r)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px}
+.cd{background:#fff;border-radius:8px;padding:12px}.cd h3{margin:0 0 8px;font-size:13px;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:12px}th{background:var(--g);color:#fff;padding:6px;text-align:right}th:first-child,td:first-child{text-align:left}
+td{padding:5px 6px;border-bottom:1px solid #eee;text-align:right}.w{background:#fde8e5}.y{background:#fff6d6}
+#al{background:#fff6d6;border-left:4px solid #e0a800;padding:10px;margin-bottom:12px;font-size:12px;border-radius:6px;display:none}
+</style></head><body>
+<header><div><h1>Dashboard da Loja — Roupas e Acessórios Femininos</h1><small id="up"></small></div>
+<div><button onclick="fi.click()">📤 Atualizar dados</button><input type="file" id="fi" accept=".xlsx,.xls" hidden></div></header>
+<div class="f">
+<label>De<input type="date" id="de"></label><label>Até<input type="date" id="ate"></label>
+<label>Categoria<select id="fc"></select></label><label>Produto<select id="fp"></select></label>
+<label>Cliente<select id="fl"></select></label><label>Pagamento<select id="fg"><option value="">Todos</option><option>À vista/PIX</option><option>A prazo</option></select></label>
+<label>&nbsp;<button onclick="limpar()">Limpar filtros</button></label></div>
+<main><div id="al"></div><div class="k" id="k"></div>
+<div class="gr">
+<div class="cd"><h3>Receita e lucro por categoria</h3><canvas id="c1"></canvas></div>
+<div class="cd"><h3>Top 10 produtos por receita</h3><canvas id="c2"></canvas></div>
+<div class="cd"><h3>Receita por dia</h3><canvas id="c3"></canvas></div>
+<div class="cd"><h3>Forma de pagamento</h3><canvas id="c4"></canvas></div>
+<div class="cd"><h3>Receita por dia da semana</h3><canvas id="c5"></canvas></div>
+<div class="cd"><h3>A receber por vencimento</h3><canvas id="c6"></canvas></div></div>
+<div class="cd" style="margin-top:12px"><h3>Estoque (posição atual — todas as datas)</h3><div style="overflow:auto"><table id="te"></table></div></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),R=n=>(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),P=n=>(n*100).toFixed(1)+'%';
+const CORES=['#0A4438','#AFE607','#6F7072','#2f7d6d','#8fb800','#a9aaac'];let D,ch={};
+const CATS={Chinelo:/^CHINELO/,Pijama:/^PIJAMA/,Camiseta:/CAMISETA/,'Regata/Top':/REGAT|^TOP$/,Blusa:/BLUSA|COLETE/,Conjunto:/CONJUNTO/,'Bermuda/Short':/BERMUDA|SHORT/,'Calça':/CAL[ÇC]A/,'Macacão/Vestido':/MACAC|VESTIDO/,'Cosméticos':/MARY KAY/};
+const cat=p=>Object.keys(CATS).find(k=>CATS[k].test(p))||'Acessórios';
+const sp=s=>String(s||'').replace(/\s+/g,' ').trim();
+const prod=s=>{s=sp(s).toUpperCase().replace(/\s*\(\s*/g,' (').replace(/\s*\)/g,')').replace(/^CHINELO (\d\d\/\d\d)$/,'CHINELO ($1)');return{'LENÇOS':'LENÇO','BOLSAS DIVERSAS':'BOLSAS'}[s]||s};
+const cli=s=>({Evellyn:'Evelyn','Claúdia':'Claudia'}[sp(s)]||sp(s));
+const iso=d=>d instanceof Date?new Date(d.getTime()+43200000).toISOString().slice(0,10):String(d).slice(0,10);
+const pg=f=>/^PIX/i.test(f)?'À vista/PIX':'A prazo';
+function venc(v){const m=/DIA (\d+)/i.exec(v.forma);if(!m)return null;const d=new Date(v.data+'T12:00:00'),dia=+m[1],o=d.getDate()<=dia?0:1;
+ return new Date(d.getFullYear(),d.getMonth()+o,Math.min(dia,new Date(d.getFullYear(),d.getMonth()+o+1,0).getDate()),12)}
+function sel(id,arr){$(id).innerHTML='<option value="">Todos</option>'+arr.map(x=>`<option>${x}</option>`).join('')}
+function init(){const V=D.vendas,C=D.compras;$('#up').textContent='Dados atualizados em '+D.atualizado;
+ const keep=[fc.value,fp.value,fl.value];sel('#fc',[...new Set([...V,...C].map(x=>cat(x.produto)))].sort());
+ sel('#fp',[...new Set([...V,...C].map(x=>x.produto))].sort());sel('#fl',[...new Set(V.map(x=>x.cliente))].sort((a,b)=>a.localeCompare(b)));
+ [fc.value,fp.value,fl.value]=keep;render()}
+function limpar(){['de','ate','fc','fp','fl','fg'].forEach(i=>$('#'+i).value='');render()}
+function mk(id,type,labels,sets,o={}){ch[id]&&ch[id].destroy();ch[id]=new Chart($('#'+id),{type,data:{labels,datasets:sets},options:Object.assign({responsive:true,plugins:{legend:{display:sets.length>1||type=='doughnut'}}},o)})}
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+function render(){if(!D)return;const cf=D.config||{},cp={},ct={};
+ D.compras.forEach(c=>{let vu=c.vu;(cf.corrigirCompras||[]).forEach(r=>{if(r.produto==c.produto&&r.de==c.vu)vu=r.para});c.vuA=vu;(ct[c.produto]=ct[c.produto]||{q:0,t:0});ct[c.produto].q+=c.qtd;ct[c.produto].t+=c.qtd*vu});
+ const custo=p=>ct[p]?ct[p].t/ct[p].q:(cf.custoManual||{})[p];
+ const all=D.vendas.map(v=>{const c=custo(v.produto);return{...v,cat:cat(v.produto),tot:v.qtd*v.vu,cu:c,pg:pg(v.forma),venc:venc(v)}}).map(v=>({...v,cst:v.cu==null?0:v.qtd*v.cu}));
+ const vs=all.filter(v=>(!de.value||v.data>=de.value)&&(!ate.value||v.data<=ate.value)&&(!fc.value||v.cat==fc.value)&&(!fp.value||v.produto==fp.value)&&(!fl.value||v.cliente==fl.value)&&(!fg.value||v.pg==fg.value));
+ const cs=D.compras.filter(c=>(!de.value||c.data>=de.value)&&(!ate.value||c.data<=ate.value)&&(!fc.value||cat(c.produto)==fc.value)&&(!fp.value||c.produto==fp.value));
+ const rec=sum(vs,v=>v.tot),cmv=sum(vs,v=>v.cst),luc=rec-cmv,mar=rec?luc/rec:0,un=sum(vs,v=>v.qtd),sem=sum(vs.filter(v=>v.cu==null),v=>v.tot);
+ const hoje=new Date(),pend=vs.filter(v=>v.pg=='A prazo'),arec=sum(pend,v=>v.tot),venci=sum(pend.filter(v=>v.venc&&v.venc<hoje),v=>v.tot),comp=sum(cs,c=>c.qtd*c.vuA);
+ // estoque
+ const ds=all.map(v=>v.data).sort(),dias=ds.length?(new Date(ds.at(-1))-new Date(ds[0]))/864e5+1:1,pr=[...new Set([...D.vendas,...D.compras].map(x=>x.produto))];
+ const es=pr.filter(p=>(!fc.value||cat(p)==fc.value)&&(!fp.value||p==fp.value)).map(p=>{const q=sum(D.compras.filter(c=>c.produto==p),c=>c.qtd),vd=sum(all.filter(v=>v.produto==p),v=>v.qtd),ini=(cf.estoqueInicial||{})[p]||0,s=ini+q-vd,cu=custo(p)||0,rt=vd/dias,cob=vd?Math.max(s,0)/rt:null,rv=sum(all.filter(v=>v.produto==p),v=>v.tot)/(vd||1);
+  return{p,ini,q,vd,s,cu,val:Math.max(s,0)*cu,cob,st:s<0?'Verificar: saldo negativo':(s==0&&vd)?'Sem estoque':(vd&&cob<30)?'Repor: cobertura baixa':vd?'OK':'Sem giro',rv}});
+ const K=[['Receita bruta',R(rec),vs.length+' vendas'],['Custo (CMV)',R(cmv),rec?P(cmv/rec)+' da receita':''],['Lucro bruto',R(luc),luc>0?'lucrando':'prejuízo',luc>0?'ok':'bad'],
+  ['Margem bruta',P(mar),'meta '+P(cf.metaMargem||.4),mar>=(cf.metaMargem||.4)?'ok':'bad'],['Unidades',un,''],['Ticket médio',R(vs.length?rec/vs.length:0),'por registro'],
+  ['A receber',R(arec),'a prazo em aberto'],['Vencido',R(venci),'vencimento já passou',venci>0?'bad':'ok'],['Compras',R(comp),'saída de caixa'],['Estoque (custo)',R(sum(es,e=>e.val)),'saldo positivo'],['Receita sem custo',R(sem),'custo não informado',sem>0?'bad':'ok']];
+ $('#k').innerHTML=K.map(k=>`<div class="kc ${k[3]||''}"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join('');
+ const al=[];if(sem>0)al.push(`R$ ${sem.toFixed(2)} de receita sem custo definido (ex.: ${[...new Set(vs.filter(v=>v.cu==null).map(v=>v.produto))].slice(0,4).join(', ')}) — informe em config.custoManual no dados.json; a margem está superestimada.`);
+ const ng=es.filter(e=>e.s<0).length;if(ng)al.push(ng+' produto(s) com saldo negativo — informe config.estoqueInicial no dados.json.');
+ D.compras.forEach(c=>{const e=es.find(x=>x.p==c.produto);if(e&&e.rv&&c.vuA>=e.rv)al.push(`Compra suspeita: ${c.produto} ${c.qtd} un × ${R(c.vu)} (custo ≥ preço de venda). Se for o total, use config.corrigirCompras.`)});
+ $('#al').style.display=al.length?'block':'none';$('#al').innerHTML='⚠ '+[...new Set(al)].join('<br>⚠ ');
+ const grp=(a,f)=>{const m={};a.forEach(x=>{const k=f(x);(m[k]=m[k]||{r:0,l:0}).r+=x.tot;m[k].l+=x.tot-x.cst});return m};
+ const g1=grp(vs,v=>v.cat),k1=Object.keys(g1);mk('c1','bar',k1,[{label:'Receita',data:k1.map(k=>g1[k].r),backgroundColor:'#0A4438'},{label:'Lucro',data:k1.map(k=>g1[k].l),backgroundColor:'#AFE607'}]);
+ const g2=grp(vs,v=>v.produto),k2=Object.keys(g2).sort((a,b)=>g2[b].r-g2[a].r).slice(0,10);mk('c2','bar',k2,[{label:'Receita',data:k2.map(k=>g2[k].r),backgroundColor:'#0A4438'}],{indexAxis:'y'});
+ const g3=grp(vs,v=>v.data),k3=Object.keys(g3).sort();mk('c3','line',k3.map(d=>d.slice(8)+'/'+d.slice(5,7)),[{label:'Receita',data:k3.map(k=>g3[k].r),borderColor:'#0A4438',backgroundColor:'#AFE60755',fill:true,tension:.3}]);
+ const g4=grp(vs,v=>v.pg);mk('c4','doughnut',Object.keys(g4),[{data:Object.values(g4).map(x=>x.r),backgroundColor:CORES}]);
+ const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],g5=grp(vs,v=>DS[new Date(v.data+'T12:00:00').getDay()]);mk('c5','bar',DS,[{label:'Receita',data:DS.map(d=>(g5[d]||{r:0}).r),backgroundColor:'#6F7072'}]);
+ const bk={'Vencido':0,'0 a 7 dias':0,'8 a 30 dias':0,'+30 dias':0};pend.forEach(v=>{if(!v.venc)return;const d=(v.venc-hoje)/864e5;bk[d<0?'Vencido':d<=7?'0 a 7 dias':d<=30?'8 a 30 dias':'+30 dias']+=v.tot});
+ mk('c6','bar',Object.keys(bk),[{label:'A receber',data:Object.values(bk),backgroundColor:['#c0392b','#AFE607','#2f7d6d','#0A4438']}]);
+ $('#te').innerHTML='<tr><th>Produto</th><th>Inicial</th><th>Comprado</th><th>Vendido</th><th>Saldo</th><th>Custo un.</th><th>Valor (custo)</th><th>Cobertura (dias)</th><th>Situação</th></tr>'+
+  es.sort((a,b)=>a.st.localeCompare(b.st)).map(e=>`<tr class="${/Verif|Sem est/.test(e.st)?'w':/Repor/.test(e.st)?'y':''}"><td>${e.p}</td><td>${e.ini}</td><td>${e.q}</td><td>${e.vd}</td><td>${e.s}</td><td>${e.cu?R(e.cu):'—'}</td><td>${R(e.val)}</td><td>${e.cob==null?'—':e.cob.toFixed(0)}</td><td>${e.st}</td></tr>`).join('')}
+['de','ate','fc','fp','fl','fg'].forEach(i=>$('#'+i).onchange=render);
+// ---- atualizar: lê o Excel exportado, atualiza o painel e publica o dados.json no GitHub
+fi.onchange=async e=>{const f=e.target.files[0];if(!f)return;const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1}).slice(1);
+ const vendas=[],compras=[];rows.forEach(r=>{if(r[1]=='Venda'&&r[2])vendas.push({data:iso(r[2]),cliente:cli(r[3]),produto:prod(r[4]),qtd:+r[5],vu:+r[6],forma:sp(r[8]).toUpperCase().replace('MENTAL','MENSAL')});
+  else if(r[1]=='Compra'&&r[9])compras.push({data:iso(r[9]),produto:prod(r[10]),qtd:+r[11],vu:+r[12]})});
+ D={atualizado:new Date().toLocaleDateString('pt-BR'),config:D?D.config:{metaMargem:.4,estoqueInicial:{},custoManual:{},corrigirCompras:[]},vendas,compras};init();
+ if(confirm(`Lidas ${vendas.length} vendas e ${compras.length} compras. Publicar no GitHub agora?`))publicar();fi.value=''};
+async function publicar(){const t=localStorage.ghToken||prompt('Token do GitHub (permissão Contents: write):'),r=localStorage.ghRepo||prompt('Repositório (usuario/repo):');if(!t||!r)return;
+ localStorage.ghToken=t;localStorage.ghRepo=r;const u=`https://api.github.com/repos/${r}/contents/dados.json`,h={Authorization:'token '+t};
+ const g=await fetch(u,{headers:h}),sha=g.ok?(await g.json()).sha:undefined;
+ const p=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify({message:'Atualiza dados',sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(D,null,1))))})});
+ alert(p.ok?'Publicado! O painel online atualiza em ~1 minuto.':'Erro ao publicar: '+p.status+' (confira token e repositório)')}
+fetch('dados.json?'+Date.now()).then(r=>r.json()).then(j=>{D=j;init()}).catch(()=>{$('#up').textContent='Não achei dados.json — use 📤 Atualizar dados'});
+</script></body></html>

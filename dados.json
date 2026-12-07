@@ -1,0 +1,769 @@
+{
+ "atualizado": "2026-12-06",
+ "config": {
+  "metaMargem": 0.4,
+  "estoqueInicial": {},
+  "custoManual": {},
+  "corrigirCompras": []
+ },
+ "vendas": [
+  {
+   "data": "2026-11-12",
+   "cliente": "Leila",
+   "produto": "MARY KAY",
+   "qtd": 1,
+   "vu": 44.9,
+   "forma": "PAGAMENTO MENSAL DIA 05"
+  },
+  {
+   "data": "2026-11-12",
+   "cliente": "Leila",
+   "produto": "MARY KAY",
+   "qtd": 1,
+   "vu": 92.9,
+   "forma": "PAGAMENTO MENSAL DIA 05"
+  },
+  {
+   "data": "2026-11-12",
+   "cliente": "Leila",
+   "produto": "MARY KAY",
+   "qtd": 1,
+   "vu": 55.72,
+   "forma": "PAGAMENTO MENSAL DIA 05"
+  },
+  {
+   "data": "2026-11-12",
+   "cliente": "Leila",
+   "produto": "MARY KAY",
+   "qtd": 1,
+   "vu": 57.71,
+   "forma": "PAGAMENTO MENSAL DIA 05"
+  },
+  {
+   "data": "2026-11-12",
+   "cliente": "Leila",
+   "produto": "MARY KAY",
+   "qtd": 1,
+   "vu": 42.49,
+   "forma": "PAGAMENTO MENSAL DIA 05"
+  },
+  {
+   "data": "2026-11-12",
+   "cliente": "Binha",
+   "produto": "MARY KAY",
+   "qtd": 1,
+   "vu": 55.72,
+   "forma": "PAGAMENTO MENSAL DIA 20"
+  },
+  {
+   "data": "2026-11-12",
+   "cliente": "Ivanez",
+   "produto": "CHINELO (37/38)",
+   "qtd": 2,
+   "vu": 29.9,
+   "forma": "PAGAMENTO MENSAL DIA 30"
+  },
+  {
+   "data": "2026-11-12",
+   "cliente": "Ivanez",
+   "produto": "CALÇA LEGGING",
+   "qtd": 2,
+   "vu": 29.9,
+   "forma": "PAGAMENTO MENSAL DIA 30"
+  },
+  {
+   "data": "2026-11-13",
+   "cliente": "Gabriele Setor casamentos",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 3,
+   "vu": 26.9,
+   "forma": "PAGAMENTO MENSAL DIA 30"
+  },
+  {
+   "data": "2026-11-13",
+   "cliente": "Agatha",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 1,
+   "vu": 26.9,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-13",
+   "cliente": "Agatha",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 1,
+   "vu": 19.99,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-13",
+   "cliente": "Thais",
+   "produto": "PLUS (CONJUNTO LONGO)",
+   "qtd": 1,
+   "vu": 170,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-14",
+   "cliente": "Juscilene",
+   "produto": "CONJUNTO CURTO (SLIN)",
+   "qtd": 1,
+   "vu": 89.9,
+   "forma": "PAGAMENTO MENSAL DIA 30"
+  },
+  {
+   "data": "2026-11-19",
+   "cliente": "Fernanda",
+   "produto": "PLUS (CONJUNTO LONGO)",
+   "qtd": 1,
+   "vu": 150,
+   "forma": "PAGAMENTO MENSAL DIA 30"
+  },
+  {
+   "data": "2026-11-19",
+   "cliente": "Fernanda",
+   "produto": "PLUS (CAMISETA ESTAMPADA)",
+   "qtd": 1,
+   "vu": 49.99,
+   "forma": "PAGAMENTO MENSAL DIA 30"
+  },
+  {
+   "data": "2026-11-19",
+   "cliente": "Danielle",
+   "produto": "TOP",
+   "qtd": 2,
+   "vu": 19.99,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-19",
+   "cliente": "Danielle",
+   "produto": "BLUSA TULE MANGA CURTA SLIN",
+   "qtd": 2,
+   "vu": 39.99,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-19",
+   "cliente": "Danielle",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 2,
+   "vu": 29.99,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-19",
+   "cliente": "Tia da Gabi",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 2,
+   "vu": 49.99,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-19",
+   "cliente": "Mãe da Gabi",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 4,
+   "vu": 26.9,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-19",
+   "cliente": "Mãe da Gabi",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 1,
+   "vu": 49.99,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-23",
+   "cliente": "Thais",
+   "produto": "CONJUNTO LONGO (SLIN)",
+   "qtd": 1,
+   "vu": 140,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-24",
+   "cliente": "Tamires",
+   "produto": "REGATINHA (SLIN)",
+   "qtd": 1,
+   "vu": 39.9,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-24",
+   "cliente": "Amanda",
+   "produto": "REGATINHA (SLIN)",
+   "qtd": 1,
+   "vu": 39.99,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-24",
+   "cliente": "Amanda",
+   "produto": "REGATINHA (SLIN)",
+   "qtd": 1,
+   "vu": 39.9,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-24",
+   "cliente": "Valquiria",
+   "produto": "CHINELO (35/36)",
+   "qtd": 1,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-24",
+   "cliente": "Alexandra",
+   "produto": "CHINELO (35/36)",
+   "qtd": 1,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-27",
+   "cliente": "Ana",
+   "produto": "BOLSAS",
+   "qtd": 1,
+   "vu": 45,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-27",
+   "cliente": "Regiane",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 28,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-27",
+   "cliente": "Amanda",
+   "produto": "CHINELO (35/36)",
+   "qtd": 1,
+   "vu": 28,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-27",
+   "cliente": "Iara",
+   "produto": "CHINELO (37/38)",
+   "qtd": 3,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-27",
+   "cliente": "Priscilla",
+   "produto": "BERMUDA JEANS",
+   "qtd": 1,
+   "vu": 70,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-27",
+   "cliente": "Flavia",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 2,
+   "vu": 20,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-27",
+   "cliente": "Sabrina",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 28,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-27",
+   "cliente": "Gilmara",
+   "produto": "LENÇO",
+   "qtd": 2,
+   "vu": 19.9,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-27",
+   "cliente": "Leila",
+   "produto": "REGATINHA (SLIN)",
+   "qtd": 1,
+   "vu": 20,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-27",
+   "cliente": "Vitoria",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 28,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-27",
+   "cliente": "Danila",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 28,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-30",
+   "cliente": "Mirian",
+   "produto": "CONJUNTO CURTO (SLIN)",
+   "qtd": 1,
+   "vu": 89.9,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-30",
+   "cliente": "Mariah",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 2,
+   "vu": 39.9,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-30",
+   "cliente": "Mariah",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 1,
+   "vu": 44.99,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-30",
+   "cliente": "Claudia",
+   "produto": "CHINELO (35/36)",
+   "qtd": 1,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-30",
+   "cliente": "Claudia",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-30",
+   "cliente": "Evelyn",
+   "produto": "LENÇO",
+   "qtd": 1,
+   "vu": 19.9,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-30",
+   "cliente": "Evelyn",
+   "produto": "BERMUDA JEANS",
+   "qtd": 1,
+   "vu": 69.99,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-11-30",
+   "cliente": "Fabi",
+   "produto": "CHINELO (35/36)",
+   "qtd": 2,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Joelma",
+   "produto": "CHINELO (35/36)",
+   "qtd": 3,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Emilly",
+   "produto": "CHINELO (39/40)",
+   "qtd": 1,
+   "vu": 28,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Danila",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 28,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Amanda",
+   "produto": "CHINELO (35/36)",
+   "qtd": 1,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Bruna",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 28,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Flavia",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 28,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Livia",
+   "produto": "CHINELO (37/38)",
+   "qtd": 2,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Pri do Sacolão",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Pri do Sacolão",
+   "produto": "CHINELO (39/40)",
+   "qtd": 1,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Flavia",
+   "produto": "PIJAMA SUEDE",
+   "qtd": 1,
+   "vu": 30,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Obr Renata",
+   "produto": "PIJAMA LIGANETE",
+   "qtd": 6,
+   "vu": 22,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Obr Renata",
+   "produto": "PIJAMA SUEDE",
+   "qtd": 2,
+   "vu": 30,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Leila",
+   "produto": "PIJAMA SUEDE",
+   "qtd": 1,
+   "vu": 30,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Eduarda",
+   "produto": "PIJAMA LIGANETE",
+   "qtd": 2,
+   "vu": 22,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Ana",
+   "produto": "PIJAMA SUEDE",
+   "qtd": 1,
+   "vu": 25,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Patty",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 28,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Thais",
+   "produto": "PIJAMA LIGANETE",
+   "qtd": 1,
+   "vu": 22,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-04",
+   "cliente": "Evelyn",
+   "produto": "LENÇO",
+   "qtd": 2,
+   "vu": 10,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-03",
+   "cliente": "Ocione",
+   "produto": "CINTO",
+   "qtd": 1,
+   "vu": 15,
+   "forma": "PIX"
+  },
+  {
+   "data": "2026-12-04",
+   "cliente": "Ana",
+   "produto": "PIJAMA SUEDE",
+   "qtd": 1,
+   "vu": 25,
+   "forma": "PIX"
+  }
+ ],
+ "compras": [
+  {
+   "data": "2026-11-09",
+   "produto": "PLUS (CONJUNTO LONGO)",
+   "qtd": 1,
+   "vu": 75
+  },
+  {
+   "data": "2026-11-13",
+   "produto": "CONJUNTO CURTO (SLIN)",
+   "qtd": 4,
+   "vu": 180
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 4,
+   "vu": 15
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "REGATINHA (SLIN)",
+   "qtd": 4,
+   "vu": 15
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "REGATINHA (SLIN)",
+   "qtd": 4,
+   "vu": 20
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "BLUSA TULE MANGA LONGA SLIN",
+   "qtd": 3,
+   "vu": 18
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "BLUSA TULE MANGA CURTA SLIN",
+   "qtd": 3,
+   "vu": 15
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "REGATAS SENSORIAL MARRANT",
+   "qtd": 6,
+   "vu": 25
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "MACACÃO",
+   "qtd": 3,
+   "vu": 70
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "VESTIDO",
+   "qtd": 1,
+   "vu": 60
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "TOP",
+   "qtd": 2,
+   "vu": 10
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "BLUSA TULE MANGA CURTA SLIN",
+   "qtd": 2,
+   "vu": 20
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "COLETE SENSORIAL",
+   "qtd": 4,
+   "vu": 30
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "BOLSAS",
+   "qtd": 7,
+   "vu": 30
+  },
+  {
+   "data": "2026-11-17",
+   "produto": "LENÇO",
+   "qtd": 4,
+   "vu": 13
+  },
+  {
+   "data": "2026-11-19",
+   "produto": "PLUS (CONJUNTO LONGO)",
+   "qtd": 1,
+   "vu": 80
+  },
+  {
+   "data": "2026-11-19",
+   "produto": "PLUS (CAMISETA ESTAMPADA)",
+   "qtd": 1,
+   "vu": 25
+  },
+  {
+   "data": "2026-11-19",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 3,
+   "vu": 25
+  },
+  {
+   "data": "2026-11-19",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 4,
+   "vu": 15
+  },
+  {
+   "data": "2026-11-23",
+   "produto": "REGATINHA (SLIN)",
+   "qtd": 4,
+   "vu": 22
+  },
+  {
+   "data": "2026-11-23",
+   "produto": "SHORT (SLIN)",
+   "qtd": 4,
+   "vu": 55
+  },
+  {
+   "data": "2026-11-23",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 3,
+   "vu": 25
+  },
+  {
+   "data": "2026-11-23",
+   "produto": "CAMISETA (SLIN)",
+   "qtd": 3,
+   "vu": 20
+  },
+  {
+   "data": "2026-11-23",
+   "produto": "CONJUNTO LONGO (SLIN)",
+   "qtd": 1,
+   "vu": 75
+  },
+  {
+   "data": "2026-11-27",
+   "produto": "CHINELO (35/36)",
+   "qtd": 3,
+   "vu": 13
+  },
+  {
+   "data": "2026-11-27",
+   "produto": "CHINELO (37/38)",
+   "qtd": 10,
+   "vu": 13
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "PIJAMA LIGANETE",
+   "qtd": 28,
+   "vu": 12
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "PIJAMA SUEDE",
+   "qtd": 19,
+   "vu": 11
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "CINTO",
+   "qtd": 6,
+   "vu": 5
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "LENÇO",
+   "qtd": 4,
+   "vu": 10
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "CHINELO (35/36)",
+   "qtd": 3,
+   "vu": 13
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "CHINELO (39/40)",
+   "qtd": 1,
+   "vu": 13
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 13
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "CHINELO (35/36)",
+   "qtd": 1,
+   "vu": 13
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 13
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 13
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "CHINELO (39/40)",
+   "qtd": 1,
+   "vu": 13
+  },
+  {
+   "data": "2026-12-03",
+   "produto": "CHINELO (37/38)",
+   "qtd": 1,
+   "vu": 13
+  }
+ ]
+}
