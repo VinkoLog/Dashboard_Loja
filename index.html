@@ -12,10 +12,10 @@ button{background:var(--l);color:var(--g);border:0;padding:9px 14px;border-radiu
 .f{display:flex;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#fff;border-bottom:3px solid var(--l);position:sticky;top:0;z-index:5}
 .f label{font-size:11px;color:var(--c);display:flex;flex-direction:column;gap:3px}
 .f select,.f input{padding:6px;border:1px solid #ccc;border-radius:5px;min-width:130px}
-main{padding:16px 20px;max-width:1300px;margin:auto}
-.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.kc{background:#fff;border-radius:8px;padding:12px;border-top:4px solid var(--g)}
-.kc span{font-size:11px;color:var(--c);text-transform:uppercase}.kc b{display:block;font-size:20px;margin-top:4px}.kc small{color:var(--c);font-size:11px}
+main{padding:16px 20px;max-width:1600px;margin:auto}
+.k{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}
+.kc{flex:1 0 112px;background:#fff;border-radius:8px;padding:10px;border-top:4px solid var(--g)}
+.kc span{font-size:10px;color:var(--c);text-transform:uppercase}.kc b{display:block;font-size:16px;white-space:nowrap;margin-top:4px}.kc small{color:var(--c);font-size:11px}
 .kc.ok{border-top-color:var(--l)}.kc.bad{border-top-color:var(--r)}.kc.bad b{color:var(--r)}
 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px}
 .cd{background:#fff;border-radius:8px;padding:12px}.cd h3{margin:0 0 8px;font-size:13px;color:var(--g)}
@@ -29,15 +29,18 @@ td{padding:5px 6px;border-bottom:1px solid #eee;text-align:right}.w{background:#
 <label>De<input type="date" id="de"></label><label>Até<input type="date" id="ate"></label>
 <label>Categoria<select id="fc"></select></label><label>Produto<select id="fp"></select></label>
 <label>Cliente<select id="fl"></select></label><label>Pagamento<select id="fg"><option value="">Todos</option><option>À vista/PIX</option><option>A prazo</option></select></label>
+<label>Solicitação<select id="ft"><option>Venda</option><option>Compra</option></select></label>
 <label>&nbsp;<button onclick="limpar()">Limpar filtros</button></label></div>
 <main><div id="al"></div><div class="k" id="k"></div>
 <div class="gr">
-<div class="cd"><h3>Receita e lucro por categoria</h3><canvas id="c1"></canvas></div>
-<div class="cd"><h3>Top 10 produtos por receita</h3><canvas id="c2"></canvas></div>
-<div class="cd"><h3>Receita por dia</h3><canvas id="c3"></canvas></div>
-<div class="cd"><h3>Forma de pagamento</h3><canvas id="c4"></canvas></div>
-<div class="cd"><h3>Receita por dia da semana</h3><canvas id="c5"></canvas></div>
-<div class="cd"><h3>A receber por vencimento</h3><canvas id="c6"></canvas></div></div>
+<div class="cd" id="g1"><h3 id="t1">Receita e lucro por categoria</h3><canvas id="c1"></canvas></div>
+<div class="cd" id="g2"><h3 id="t2">Top 10 produtos por receita</h3><canvas id="c2"></canvas></div>
+<div class="cd" id="g3"><h3 id="t3">Receita por dia</h3><canvas id="c3"></canvas></div>
+<div class="cd" id="g4"><h3 id="t4">Forma de pagamento</h3><canvas id="c4"></canvas></div>
+<div class="cd" id="g5"><h3 id="t5">Receita por dia da semana</h3><canvas id="c5"></canvas></div>
+<div class="cd" id="g6"><h3 id="t6">A receber por vencimento</h3><canvas id="c6"></canvas></div>
+<div class="cd" id="g7"><h3 id="t7">Top 5 clientes que mais compram</h3><canvas id="c7"></canvas></div>
+</div>
 <div class="cd" style="margin-top:12px"><h3>Estoque (posição atual — todas as datas)</h3><div style="overflow:auto"><table id="te"></table></div></div>
 </main>
 <script>
@@ -57,7 +60,7 @@ function init(){const V=D.vendas,C=D.compras;$('#up').textContent='Dados atualiz
  const keep=[fc.value,fp.value,fl.value];sel('#fc',[...new Set([...V,...C].map(x=>cat(x.produto)))].sort());
  sel('#fp',[...new Set([...V,...C].map(x=>x.produto))].sort());sel('#fl',[...new Set(V.map(x=>x.cliente))].sort((a,b)=>a.localeCompare(b)));
  [fc.value,fp.value,fl.value]=keep;render()}
-function limpar(){['de','ate','fc','fp','fl','fg'].forEach(i=>$('#'+i).value='');render()}
+function limpar(){['de','ate','fc','fp','fl','fg'].forEach(i=>$('#'+i).value='');$('#ft').value='Venda';render()}
 function mk(id,type,labels,sets,o={}){ch[id]&&ch[id].destroy();ch[id]=new Chart($('#'+id),{type,data:{labels,datasets:sets},options:Object.assign({responsive:true,plugins:{legend:{display:sets.length>1||type=='doughnut'}}},o)})}
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 function render(){if(!D)return;const cf=D.config||{},cp={},ct={};
@@ -80,6 +83,21 @@ function render(){if(!D)return;const cf=D.config||{},cp={},ct={};
  const ng=es.filter(e=>e.s<0).length;if(ng)al.push(ng+' produto(s) com saldo negativo — informe config.estoqueInicial no dados.json.');
  D.compras.forEach(c=>{const e=es.find(x=>x.p==c.produto);if(e&&e.rv&&c.vuA>=e.rv)al.push(`Compra suspeita: ${c.produto} ${c.qtd} un × ${R(c.vu)} (custo ≥ preço de venda). Se for o total, use config.corrigirCompras.`)});
  $('#al').style.display=al.length?'block':'none';$('#al').innerHTML='⚠ '+[...new Set(al)].join('<br>⚠ ');
+ const vsC=all.filter(v=>(!de.value||v.data>=de.value)&&(!ate.value||v.data<=ate.value)&&(!fc.value||v.cat==fc.value)&&(!fp.value||v.produto==fp.value));
+ if($('#ft').value=='Compra'){const m={},gc={},gd={};const X=p=>m[p]=m[p]||{d:0,q:0,vq:0,r:0};
+  cs.forEach(c=>{const x=X(c.produto),d=c.qtd*c.vuA;x.d+=d;x.q+=c.qtd;gc[cat(c.produto)]=(gc[cat(c.produto)]||0)+d;gd[c.data]=(gd[c.data]||0)+d});
+  vsC.forEach(v=>{const x=X(v.produto);x.vq+=v.qtd;x.r+=v.tot});
+  const pk=Object.keys(m),uc=sum(cs,c=>c.qtd),vq=sum(vsC,v=>v.qtd),rv=sum(vsC,v=>v.tot),nc=cs.length;
+  $('#k').innerHTML=[['Despesas (compras)',R(comp),nc+' compras'],['Unid. compradas',uc,''],['Compra média',R(nc?comp/nc:0),'por registro'],['Produtos comprados',pk.filter(p=>m[p].q>0).length,''],
+   ['Unid. vendidas',vq,'dos produtos filtrados'],['Receita das vendas',R(rv),'mesmo período'],['Receita ÷ despesa',(comp?rv/comp:0).toFixed(2)+'x',rv>=comp?'cobre as compras':'não cobre',rv>=comp?'ok':'bad']]
+   .map(k=>`<div class="kc ${k[3]||''}"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join('');
+  const kc=Object.keys(gc);mk('c1','bar',kc,[{label:'Despesa',data:kc.map(k=>gc[k]),backgroundColor:'#555650'}]);
+  const k2=pk.filter(p=>m[p].d>0).sort((a,b)=>m[b].d-m[a].d).slice(0,10);mk('c2','bar',k2,[{label:'Despesa',data:k2.map(k=>m[k].d),backgroundColor:'#555650'}],{indexAxis:'y'});
+  const k3=Object.keys(gd).sort();mk('c3','line',k3.map(d=>d.slice(8)+'/'+d.slice(5,7)),[{label:'Despesa',data:k3.map(k=>gd[k]),borderColor:'#555650',backgroundColor:'#D2CBC855',fill:true,tension:.3}]);
+  const k4=pk.filter(p=>m[p].q>0).sort((a,b)=>m[b].q-m[a].q).slice(0,10);
+  mk('c4','bar',k4,[{type:'bar',label:'Unid. compradas',data:k4.map(k=>m[k].q),backgroundColor:'#555650',yAxisID:'y'},{type:'bar',label:'Unid. vendidas',data:k4.map(k=>m[k].vq),backgroundColor:'#D2CBC8',yAxisID:'y'},{type:'line',label:'Receita (R$)',data:k4.map(k=>m[k].r),borderColor:'#8F8B86',yAxisID:'y1'}],
+   {scales:{y:{title:{display:true,text:'Unidades'}},y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'Receita (R$)'}}}});
+  tit(['Despesa por categoria','Top 10 produtos por despesa','Despesa por dia','Produtos mais comprados × unidades vendidas × receita']);show(0);tabEstoque(es);return}
  const grp=(a,f)=>{const m={};a.forEach(x=>{const k=f(x);(m[k]=m[k]||{r:0,l:0}).r+=x.tot;m[k].l+=x.tot-x.cst});return m};
  const g1=grp(vs,v=>v.cat),k1=Object.keys(g1);mk('c1','bar',k1,[{label:'Receita',data:k1.map(k=>g1[k].r),backgroundColor:'#555650'},{label:'Lucro',data:k1.map(k=>g1[k].l),backgroundColor:'#D2CBC8'}]);
  const g2=grp(vs,v=>v.produto),k2=Object.keys(g2).sort((a,b)=>g2[b].r-g2[a].r).slice(0,10);mk('c2','bar',k2,[{label:'Receita',data:k2.map(k=>g2[k].r),backgroundColor:'#555650'}],{indexAxis:'y'});
@@ -88,9 +106,13 @@ function render(){if(!D)return;const cf=D.config||{},cp={},ct={};
  const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],g5=grp(vs,v=>DS[new Date(v.data+'T12:00:00').getDay()]);mk('c5','bar',DS,[{label:'Receita',data:DS.map(d=>(g5[d]||{r:0}).r),backgroundColor:'#777873'}]);
  const bk={'Vencido':0,'0 a 7 dias':0,'8 a 30 dias':0,'+30 dias':0};pend.forEach(v=>{if(!v.venc)return;const d=(v.venc-hoje)/864e5;bk[d<0?'Vencido':d<=7?'0 a 7 dias':d<=30?'8 a 30 dias':'+30 dias']+=v.tot});
  mk('c6','bar',Object.keys(bk),[{label:'A receber',data:Object.values(bk),backgroundColor:['#c0392b','#D2CBC8','#A39E9A','#555650']}]);
- $('#te').innerHTML='<tr><th>Produto</th><th>Inicial</th><th>Comprado</th><th>Vendido</th><th>Saldo</th><th>Custo un.</th><th>Valor (custo)</th><th>Cobertura (dias)</th><th>Situação</th></tr>'+
-  es.sort((a,b)=>a.st.localeCompare(b.st)).map(e=>`<tr class="${/Verif|Sem est/.test(e.st)?'w':/Repor/.test(e.st)?'y':''}"><td>${e.p}</td><td>${e.ini}</td><td>${e.q}</td><td>${e.vd}</td><td>${e.s}</td><td>${e.cu?R(e.cu):'—'}</td><td>${R(e.val)}</td><td>${e.cob==null?'—':e.cob.toFixed(0)}</td><td>${e.st}</td></tr>`).join('')}
-['de','ate','fc','fp','fl','fg'].forEach(i=>$('#'+i).onchange=render);
+ tit(['Receita e lucro por categoria','Top 10 produtos por receita','Receita por dia','Forma de pagamento','Receita por dia da semana','A receber por vencimento','Top 5 clientes que mais compram']);show(1);
+ const g7=grp(vs,v=>v.cliente),k7=Object.keys(g7).sort((a,b)=>g7[b].r-g7[a].r).slice(0,5);mk('c7','bar',k7,[{label:'Receita',data:k7.map(k=>g7[k].r),backgroundColor:'#555650'}],{indexAxis:'y'});
+ tabEstoque(es)}
+const tit=a=>a.forEach((t,i)=>$('#t'+(i+1)).textContent=t),show=v=>['g5','g6','g7'].forEach(i=>$('#'+i).style.display=v?'':'none');
+function tabEstoque(es){$('#te').innerHTML='<tr><th>Produto</th><th>Comprado</th><th>Vendido</th><th>Saldo</th><th>Custo un.</th><th>Valor custo</th><th>Situação</th></tr>'+
+ es.sort((a,b)=>a.st.localeCompare(b.st)).map(e=>`<tr class="${/Verif|Sem est/.test(e.st)?'w':/Repor/.test(e.st)?'y':''}"><td>${e.p}</td><td>${e.q}</td><td>${e.vd}</td><td>${e.s}</td><td>${e.cu?R(e.cu):'—'}</td><td>${R(e.val)}</td><td>${e.st}</td></tr>`).join('')}
+['de','ate','fc','fp','fl','fg','ft'].forEach(i=>$('#'+i).onchange=render);
 // ---- atualizar: lê o Excel exportado, atualiza o painel e publica o dados.json no GitHub
 fi.onchange=async e=>{const f=e.target.files[0];if(!f)return;const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1}).slice(1);
  const vendas=[],compras=[];rows.forEach(r=>{if(r[1]=='Venda'&&r[2])vendas.push({data:iso(r[2]),cliente:cli(r[3]),produto:prod(r[4]),qtd:+r[5],vu:+r[6],forma:sp(r[8]).toUpperCase().replace('MENTAL','MENSAL')});
