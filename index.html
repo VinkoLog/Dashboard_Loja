@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard da Loja</title>
+<title>Boutique GModas</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root{--g:#0A4438;--l:#AFE607;--c:#6F7072;--bg:#f3f5f4;--r:#c0392b}
+:root{--g:#555650;--l:#D2CBC8;--c:#777873;--bg:#F8F7F4;--r:#c0392b}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#222}
 header{background:var(--g);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 header h1{margin:0;font-size:18px}header small{color:var(--l)}
@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th{background:var(--g);
 td{padding:5px 6px;border-bottom:1px solid #eee;text-align:right}.w{background:#fde8e5}.y{background:#fff6d6}
 #al{background:#fff6d6;border-left:4px solid #e0a800;padding:10px;margin-bottom:12px;font-size:12px;border-radius:6px;display:none}
 </style></head><body>
-<header><div><h1>Dashboard da Loja — Roupas e Acessórios Femininos</h1><small id="up"></small></div>
+<header><div><h1>Boutique GModas — Dashboard Gerencial</h1><small id="up"></small></div>
 <div><button onclick="fi.click()">📤 Atualizar dados</button><input type="file" id="fi" accept=".xlsx,.xls" hidden></div></header>
 <div class="f">
 <label>De<input type="date" id="de"></label><label>Até<input type="date" id="ate"></label>
@@ -42,7 +42,7 @@ td{padding:5px 6px;border-bottom:1px solid #eee;text-align:right}.w{background:#
 </main>
 <script>
 const $=s=>document.querySelector(s),R=n=>(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),P=n=>(n*100).toFixed(1)+'%';
-const CORES=['#0A4438','#AFE607','#6F7072','#2f7d6d','#8fb800','#a9aaac'];let D,ch={};
+const CORES=['#555650','#D2CBC8','#777873','#A39E9A','#8F8B86','#E8E3E0'];let D,ch={};
 const CATS={Chinelo:/^CHINELO/,Pijama:/^PIJAMA/,Camiseta:/CAMISETA/,'Regata/Top':/REGAT|^TOP$/,Blusa:/BLUSA|COLETE/,Conjunto:/CONJUNTO/,'Bermuda/Short':/BERMUDA|SHORT/,'Calça':/CAL[ÇC]A/,'Macacão/Vestido':/MACAC|VESTIDO/,'Cosméticos':/MARY KAY/};
 const cat=p=>Object.keys(CATS).find(k=>CATS[k].test(p))||'Acessórios';
 const sp=s=>String(s||'').replace(/\s+/g,' ').trim();
@@ -81,13 +81,13 @@ function render(){if(!D)return;const cf=D.config||{},cp={},ct={};
  D.compras.forEach(c=>{const e=es.find(x=>x.p==c.produto);if(e&&e.rv&&c.vuA>=e.rv)al.push(`Compra suspeita: ${c.produto} ${c.qtd} un × ${R(c.vu)} (custo ≥ preço de venda). Se for o total, use config.corrigirCompras.`)});
  $('#al').style.display=al.length?'block':'none';$('#al').innerHTML='⚠ '+[...new Set(al)].join('<br>⚠ ');
  const grp=(a,f)=>{const m={};a.forEach(x=>{const k=f(x);(m[k]=m[k]||{r:0,l:0}).r+=x.tot;m[k].l+=x.tot-x.cst});return m};
- const g1=grp(vs,v=>v.cat),k1=Object.keys(g1);mk('c1','bar',k1,[{label:'Receita',data:k1.map(k=>g1[k].r),backgroundColor:'#0A4438'},{label:'Lucro',data:k1.map(k=>g1[k].l),backgroundColor:'#AFE607'}]);
- const g2=grp(vs,v=>v.produto),k2=Object.keys(g2).sort((a,b)=>g2[b].r-g2[a].r).slice(0,10);mk('c2','bar',k2,[{label:'Receita',data:k2.map(k=>g2[k].r),backgroundColor:'#0A4438'}],{indexAxis:'y'});
- const g3=grp(vs,v=>v.data),k3=Object.keys(g3).sort();mk('c3','line',k3.map(d=>d.slice(8)+'/'+d.slice(5,7)),[{label:'Receita',data:k3.map(k=>g3[k].r),borderColor:'#0A4438',backgroundColor:'#AFE60755',fill:true,tension:.3}]);
+ const g1=grp(vs,v=>v.cat),k1=Object.keys(g1);mk('c1','bar',k1,[{label:'Receita',data:k1.map(k=>g1[k].r),backgroundColor:'#555650'},{label:'Lucro',data:k1.map(k=>g1[k].l),backgroundColor:'#D2CBC8'}]);
+ const g2=grp(vs,v=>v.produto),k2=Object.keys(g2).sort((a,b)=>g2[b].r-g2[a].r).slice(0,10);mk('c2','bar',k2,[{label:'Receita',data:k2.map(k=>g2[k].r),backgroundColor:'#555650'}],{indexAxis:'y'});
+ const g3=grp(vs,v=>v.data),k3=Object.keys(g3).sort();mk('c3','line',k3.map(d=>d.slice(8)+'/'+d.slice(5,7)),[{label:'Receita',data:k3.map(k=>g3[k].r),borderColor:'#555650',backgroundColor:'#D2CBC855',fill:true,tension:.3}]);
  const g4=grp(vs,v=>v.pg);mk('c4','doughnut',Object.keys(g4),[{data:Object.values(g4).map(x=>x.r),backgroundColor:CORES}]);
- const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],g5=grp(vs,v=>DS[new Date(v.data+'T12:00:00').getDay()]);mk('c5','bar',DS,[{label:'Receita',data:DS.map(d=>(g5[d]||{r:0}).r),backgroundColor:'#6F7072'}]);
+ const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],g5=grp(vs,v=>DS[new Date(v.data+'T12:00:00').getDay()]);mk('c5','bar',DS,[{label:'Receita',data:DS.map(d=>(g5[d]||{r:0}).r),backgroundColor:'#777873'}]);
  const bk={'Vencido':0,'0 a 7 dias':0,'8 a 30 dias':0,'+30 dias':0};pend.forEach(v=>{if(!v.venc)return;const d=(v.venc-hoje)/864e5;bk[d<0?'Vencido':d<=7?'0 a 7 dias':d<=30?'8 a 30 dias':'+30 dias']+=v.tot});
- mk('c6','bar',Object.keys(bk),[{label:'A receber',data:Object.values(bk),backgroundColor:['#c0392b','#AFE607','#2f7d6d','#0A4438']}]);
+ mk('c6','bar',Object.keys(bk),[{label:'A receber',data:Object.values(bk),backgroundColor:['#c0392b','#D2CBC8','#A39E9A','#555650']}]);
  $('#te').innerHTML='<tr><th>Produto</th><th>Inicial</th><th>Comprado</th><th>Vendido</th><th>Saldo</th><th>Custo un.</th><th>Valor (custo)</th><th>Cobertura (dias)</th><th>Situação</th></tr>'+
   es.sort((a,b)=>a.st.localeCompare(b.st)).map(e=>`<tr class="${/Verif|Sem est/.test(e.st)?'w':/Repor/.test(e.st)?'y':''}"><td>${e.p}</td><td>${e.ini}</td><td>${e.q}</td><td>${e.vd}</td><td>${e.s}</td><td>${e.cu?R(e.cu):'—'}</td><td>${R(e.val)}</td><td>${e.cob==null?'—':e.cob.toFixed(0)}</td><td>${e.st}</td></tr>`).join('')}
 ['de','ate','fc','fp','fl','fg'].forEach(i=>$('#'+i).onchange=render);
